@@ -7,10 +7,10 @@
 
 class NumericalMinimaxPlayer : public bgf::Player<int> {
     private:
-        bgf::Player<int> player_type; // The type of player (Human, Random, or AI)
+        bgf::Player<int> opponent; // stand-in object that represents the other player
         static constexpr int WIN_SCORE = 100; // Score for a winning move
 
-        int minimax(const bgf::Board<int>& board, int depth, int ply, bool maximizing , int alpha , int beta) ; // Minimax algorithm implementation
+        int minimax(bgf::Board<int>& board, int depth, int ply, bool maximizing , int alpha , int beta) ; // Minimax algorithm implementation
 
         std::vector<bgf::Move<int>> ordered_moves(bgf::Board<int>& board, int side) const; // الحركو الافضل اللي هتتحرك الاول
         

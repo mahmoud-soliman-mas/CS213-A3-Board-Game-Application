@@ -59,7 +59,7 @@ std::array<std::shared_ptr<bgf::Player<int>> , 2> NumericalConsoleUI::setup_play
     bgf::PlayerType type2 = prompt_player_type("Player 2");
 
 
-    return {create_player(name1, 1, type1), create_player(name2, 2, type2)};
+    return {Create_player(name1, 1, type1), Create_player(name2, 2, type2)};
 }
 
 
@@ -69,7 +69,7 @@ std::array<std::shared_ptr<bgf::Player<int>> , 2> NumericalConsoleUI::setup_play
 std::vector<int> NumericalConsoleUI::Available_numbers(const bgf::Player<int>& player) {
     std::array<bool, 10>  used{};
     if (const bgf::Board<int>* board = player.get_board_ptr()) {
-        for (const auto& row : board->get_matrix()) {
+        for (const auto& row : board->get_board_matrix()) {
             for (int v : row) {
                 if (v != 0) used[v] = true;
             }
@@ -81,7 +81,6 @@ std::vector<int> NumericalConsoleUI::Available_numbers(const bgf::Player<int>& p
     for(int n = 1;n <=9 ;n++) {
         if (n % 2 == player.get_symbol() % 2 && !used[n]) {
             result.push_back(n);
-        return result;
         }
     }
     return result;
@@ -108,7 +107,7 @@ int NumericalConsoleUI::read_int(const std::string& prompt, int lo, int hi) cons
 
 std::optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<int>& player) {
     std::vector<int> Available = Available_numbers(player);
-    if (Available.empty()) retutn std::nullopt;
+    if (Available.empty()) return std::nullopt;
 
     std::cout << player.get_name() << "'s turn. Available numbers: ";
     for (int n : Available) std::cout << n << " ";
