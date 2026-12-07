@@ -16,12 +16,13 @@ void play_numerical() {
 }
 
 void play_memory_xo() {
-    auto ui = std::make_shared<MeomoryXO_ConsolUI>(); // نفس الكلام ف كل حاجة بقى بعد كدة بس على memory xo
-    auto board = std::make_shared<MeomoryXO_Board>();
+    auto ui = std::make_shared<MemoryXO_ConsolUI>(); // نفس الكلام ف كل حاجة بقى بعد كدة بس على memory xo
+    auto board = std::make_shared<MemoryXO_Board>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
+    ui->display_board_matrix(board->get_board_matrix());
 }
 
 int main() {   // menuuu

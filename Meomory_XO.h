@@ -18,6 +18,7 @@ public:
 
     std::unique_ptr<bgf::Board<char>> clone() const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+    virtual std::vector<std::vector<char>> get_display_matrix() const override;
 };
 
 
