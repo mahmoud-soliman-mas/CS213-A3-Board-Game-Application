@@ -1,45 +1,56 @@
-#include "BoardGame_Framework.h"
-#include "XO_Game.h"
 #include <iostream>
+#include <memory>
 
-void play_xo() {
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
-    auto players = ui->setup_players();
+#include "BoardGame_Framework.h"
+#include "NumericalBoard.h"
+#include "NumericalConsoleUI.h"
+#include "Meomory_XO.h"
 
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
+void play_numerical() {
+    auto ui = std::make_shared<NumericalConsoleUI>();  // crea ال console ui object
+    auto board = std::make_shared<NumericalBoard>();   // fresh board object
+    auto players = ui->setup_players(); // setup players (human, random, or AI)
+
+    bgf::GameEngine<int> engine(board, players, ui); // عملت هنا int عشان دي numerical ارقاااااااام
+    engine.run();
 }
 
-int main() {
-    while (true) {
-        std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+void play_memory_xo() {
+    auto ui = std::make_shared<MemoryXO_ConsolUI>(); // نفس الكلام ف كل حاجة بقى بعد كدة بس على memory xo
+    auto board = std::make_shared<MemoryXO_Board>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+    ui->display_board_matrix(board->get_board_matrix());
+}
 
-        int choice;
+int main() {   // menuuu
+    int choice = -1;      // int choice عملي undefined behavior !!!!!.
+
+    while (choice != 0) {
+        std::cout << "\n===== GAMES MENU =====\n";
+        std::cout << "1. Numerical Tic-Tac-Toe\n";
+        std::cout << "2. Memory Tic-Tac-Toe\n";
+        std::cout << "0. Exit\n";
+        std::cout << "> ";
+
         if (!(std::cin >> choice)) {
+            if (std::cin.eof()) break;    // هنا بسأل البرنامج هل سبب الفشل ف الادخال ف منطقي اما اه او لا عشان ميتوهش 
             std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            continue;
+            std::cin.ignore(10000, '\n');
+            choice = -1;
         }
 
-
-
-        if (choice == 0) break;
-
-        switch (choice) {
-        case 1:
-            play_xo();
-            break;
-        default:
-            std::cout << "Invalid choice. Try again.\n";
-            break;
+        if (choice == 1) {    // ال menu المنطقي بتاعنا
+            play_numerical();
+        } else if (choice == 2) {
+            play_memory_xo();
+        } else if (choice != 0) {
+            std::cout << "Invalid choice.\n";
         }
     }
+
+    std::cout << "Goodbye!\n";
     return 0;
 }

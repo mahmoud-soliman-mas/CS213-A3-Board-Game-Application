@@ -35,74 +35,64 @@ namespace bgf {
      * For piece-moving games (like 4x4 Tic-Tac-Toe), origin stores (from_x, from_y).
      */
     template <typename T>
-
-
     class Move {
     protected:
         int x;
         int y;
-        T symbol;   // char = S, int = 7
-        std::optional<std::pair<int, int>> origin;  // The starting point may have a value and may not
+        T symbol;   // X O SUS 1 2 3 
+        std::optional<std::pair<int, int>> origin; 
 
     public:
         // Standard move (no origin)
-        Move(int x, int y, T symbol) : x(x), y(y), symbol(symbol), origin(std::nullopt) {
-            // nullopt -> means no starting point
-        }
+        Move(int x, int y, T symbol) : x(x), y(y), symbol(symbol), origin(std::nullopt) {}
 
         // Piece-moving move (with explicit from_x, from_y)
-        Move(int x, int y, T symbol, int from_x, int from_y) : x(x), y(y), symbol(symbol), origin(std::make_pair(from_x, from_y)) {
-        }
+        Move(int x, int y, T symbol, int from_x, int from_y) : x(x), y(y), symbol(symbol), origin(std::make_pair(from_x, from_y)) {}
 
         // Optional-native constructor
-        Move(int x, int y, T symbol, std::optional<std::pair<int, int>> origin) : x(x), y(y), symbol(symbol), origin(origin) {
-        }
+        Move(int x, int y, T symbol, std::optional<std::pair<int, int>> origin) : x(x), y(y), symbol(symbol), origin(origin) {}
 
+        // Destructor
         virtual ~Move() = default;
+
 
         int get_x() const { return x; }
         int get_y() const { return y; }
         T get_symbol() const { return symbol; }
 
         std::optional<std::pair<int, int>> get_origin() const { return origin; }
-
         std::optional<int> get_from_x() const {
-            return origin ? std::optional<int>(origin->first) : std::nullopt;
+            return origin ? std::optional<int>(origin->first)  
+                          : std::nullopt;
         }
         std::optional<int> get_from_y() const {
-            return origin ? std::optional<int>(origin->second) : std::nullopt;
+            return origin ? std::optional<int>(origin->second)
+                          : std::nullopt;
         }
         bool has_origin() const { return origin.has_value(); }
     };
 
-
-
     /**
      * @brief Abstract base class for any game board.
      */
-    template <typename T>
 
+    template <typename T>
     class Board {
     protected:
         int rows;
         int columns;
-        std::vector<std::vector<T>> board;
         int n_moves = 0;
-
+        std::vector<std::vector<T>> board;  // 2D vector to represent the board state
+        
     public:
-        Board(int rows, int columns, T blank = T{}) : rows(rows), columns(columns), board(rows, std::vector<T>(columns, blank)) {
-            // std::vector<char>(3, '.') -> this means that I made a row of 3 columns all has initial blank of '.'
-            // board(3, std::vector<int>(3, 0)) three rows
-        }
+        Board(int rows, int columns, T blank = T{}) : rows(rows), columns(columns), board(rows, std::vector<T>(columns, blank)) {} 
 
         virtual ~Board() = default;
 
         // Core rules (must be implemented by every game)
-        virtual bool update_board(const Move<T>& move) = 0; // pass by reference an object of Move to know the info of
-        // move without modify it and overrided by the derived class
-
+        virtual bool update_board(const Move<T>& move) = 0;
         virtual bool is_win(const Player<T>& player) const = 0;
-        virtual bool is_lose(const Player<T>& player) const { return false; }
+        virtual bool is_lose(const Player<T>& player) const { return false; } //
         virtual bool is_draw(const Player<T>& player) const = 0;
 
         virtual bool game_is_over(const Player<T>& player) const {
@@ -111,23 +101,15 @@ namespace bgf {
 
         // Optional methods for Smart AI (Minimax/Backtracking) and Random bots
         virtual bool undo_move(const Move<T>& move) { return false; }
-
-        virtual std::unique_ptr<Board<T>> clone() const { return nullptr; } // every deriver class make his own copy of the current board
-
-        virtual std::vector<Move<T>> get_valid_moves(T symbol) const { return {}; } // See all possible available moves for symbol
+        virtual std::unique_ptr<Board<T>> clone() const { return nullptr; } 
+        virtual std::vector<Move<T>> get_valid_moves(T symbol) const { return {}; }
 
         // Override in Memory Tic-Tac-Toe to hide cells on screen while keeping board intact
         virtual std::vector<std::vector<T>> get_display_matrix() const {
             return board;
-            // Return a copy of the actual board matrix without modifing it
-            // Memory Tic-Tie-Toe can override and hide some cells so return not all the cells
         }
 
         const std::vector<std::vector<T>>& get_board_matrix() const { return board; }
-        // Returns the actual board contents
-
-
-
         int get_rows() const { return rows; }
         int get_columns() const { return columns; }
         int get_n_moves() const { return n_moves; }
@@ -135,7 +117,6 @@ namespace bgf {
 
         bool in_bounds(int x, int y) const {
             return x >= 0 && x < rows && y >= 0 && y < columns;
-            // if false so out of bounds
         }
     };
 
@@ -152,7 +133,8 @@ namespace bgf {
         const Board<T>* boardPtr = nullptr; // Non-owning read-only pointer to the board
 
     public:
-        Player(std::string name, T symbol, PlayerType type) : name(name), symbol(symbol), type(type) {
+        Player(std::string name, T symbol, PlayerType type)  
+            : name(name), symbol(symbol), type(type) { 
         }
 
         virtual ~Player() = default;
@@ -162,7 +144,6 @@ namespace bgf {
         PlayerType get_type() const { return type; }
 
         void set_board_ptr(const Board<T>* b) { boardPtr = b; }
-
         const Board<T>* get_board_ptr() const { return boardPtr; }
 
         // Override in Random or AI subclasses to pick a move automatically
@@ -181,18 +162,19 @@ namespace bgf {
         std::mt19937 rng{ std::random_device{}() };
 
     public:
-        RandomPlayer(std::string name, T symbol) : Player<T>(name, symbol, PlayerType::RANDOM) {}
+        RandomPlayer(std::string name, T symbol)
+            : Player<T>(name, symbol, PlayerType::RANDOM) {}
 
-        std::optional<Move<T>> choose_move() override {
+        std::optional<Move<T>> choose_move() override 
+        {
             const Board<T>* board = this->get_board_ptr();
-            if (!board) return std::nullopt;    // return no move
+            if (!board) return std::nullopt;
 
-            std::vector<Move<T>> moves = board->get_valid_moves(this->symbol);  // Return all possible moves
-            // to select randomly one of them
+            std::vector<Move<T>> moves = board->get_valid_moves(this->symbol); // get_valid_moves() returns a vector of all valid moves for the player with the given symbol
             if (moves.empty()) return std::nullopt;
 
-            std::uniform_int_distribution<int> dist(0, static_cast<int>(moves.size()) - 1);
-            return moves[dist(rng)];    // rng the random choice from moves
+            std::uniform_int_distribution<int> dist(0, static_cast<int>(moves.size()) - 1); // dist (0,3) 4 moves 20% for each move 
+            return moves[dist(rng)];
         }
     };
 
@@ -204,10 +186,10 @@ namespace bgf {
     public:
         virtual ~UI() = default;
 
-        virtual void display_message(const std::string& message) = 0;
-        virtual void display_board_matrix(const std::vector<std::vector<T>>& matrix) const = 0;
-        virtual std::array<std::shared_ptr<Player<T>>, 2> setup_players() = 0;
-        virtual std::optional<Move<T>> get_human_move(const Player<T>& player) = 0;
+        virtual void display_message(const std::string& message) = 0;                             // ui->display_message("Invalid move. Try again.");
+        virtual void display_board_matrix(const std::vector<std::vector<T>>& matrix) const = 0;  // ui->display_board_matrix(boardPtr->get_display_matrix());
+        virtual std::array<std::shared_ptr<Player<T>>, 2> setup_players() = 0;                  // return array of 2 shared_ptr pointing to Player objects (human, random, or AI) [shared , shared]
+        virtual std::optional<Move<T>> get_human_move(const Player<T>& player) = 0;            // ??
     };
 
     /**
@@ -236,7 +218,6 @@ namespace bgf {
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 std::cout << "Invalid choice. Enter 1, 2, or 3: ";
             }
-
             if (choice == 2) return PlayerType::RANDOM;
             if (choice == 3) return PlayerType::AI;
             return PlayerType::HUMAN;
@@ -250,8 +231,7 @@ namespace bgf {
         }
 
         void display_board_matrix(const std::vector<std::vector<T>>& matrix) const override {
-            if (matrix.empty() || matrix[0].empty()) return;    // matrix[0].empty() means the first row has no columns
-
+            if (matrix.empty() || matrix[0].empty()) return;
 
             int rows = static_cast<int>(matrix.size());
             int cols = static_cast<int>(matrix[0].size());
@@ -275,7 +255,6 @@ namespace bgf {
      * @brief Controls turn-taking and win/draw checking.
      * Supports both Console loops (run) and GUI button clicks (submit_move + step_ai).
      */
-
     template <typename T>
     class GameEngine {
     private:
@@ -288,8 +267,9 @@ namespace bgf {
         std::string status_message;
 
     public:
-        GameEngine(std::shared_ptr<Board<T>> b,std::array<std::shared_ptr<Player<T>>, 2> p,
-                   std::shared_ptr<UI<T>> u = nullptr)
+        GameEngine(std::shared_ptr<Board<T>> b,
+            std::array<std::shared_ptr<Player<T>>, 2> p,
+            std::shared_ptr<UI<T>> u = nullptr)
             : boardPtr(b), players(p), ui(u) {
             players[0]->set_board_ptr(boardPtr.get());
             players[1]->set_board_ptr(boardPtr.get());
@@ -321,7 +301,7 @@ namespace bgf {
                 status_message = "Draw!";
             }
             else {
-                current_turn = 1 - current_turn;    // 0 1-0=1 1-> 1-1=0
+                current_turn = 1 - current_turn;
             }
             return true;
         }
@@ -329,7 +309,6 @@ namespace bgf {
         // Lets AI or Random player take its turn automatically (useful in GUI after a human clicks)
         bool step_ai() {
             if (status != GameStatus::IN_PROGRESS) return false;
-
             if (players[current_turn]->get_type() == PlayerType::HUMAN) return false;
 
             std::optional<Move<T>> move = players[current_turn]->choose_move();
