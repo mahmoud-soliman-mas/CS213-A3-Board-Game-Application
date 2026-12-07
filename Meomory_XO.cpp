@@ -1,6 +1,4 @@
 #include "Meomory_XO.h"
-#include "XO_Game.h"
-
 #include <algorithm>
 #include <iostream>
 #include <limits>
