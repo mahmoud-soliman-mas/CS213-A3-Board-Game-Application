@@ -5,6 +5,7 @@
 #include "NumericalBoard.h"
 #include "NumericalConsoleUI.h"
 #include "Meomory_XO.h"
+#include "Game7.h"
 
 void play_numerical() {
     auto ui = std::make_shared<NumericalConsoleUI>();  // crea ال console ui object
@@ -25,6 +26,17 @@ void play_memory_xo() {
     ui->display_board_matrix(board->get_board_matrix());
 }
 
+void play_4x4_XO() {
+    auto ui = std::make_shared<Game7_ConsolUI>();
+
+    auto board = std::make_shared<Game7_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+    ui->display_board_matrix(board->get_board_matrix());
+}
+
 int main() {   // menuuu
     int choice = -1;      // int choice عملي undefined behavior !!!!!.
 
@@ -32,6 +44,7 @@ int main() {   // menuuu
         std::cout << "\n===== GAMES MENU =====\n";
         std::cout << "1. Numerical Tic-Tac-Toe\n";
         std::cout << "2. Memory Tic-Tac-Toe\n";
+        std::cout << "3. 4x4 Tic-Tac-Toe\n";
         std::cout << "0. Exit\n";
         std::cout << "> ";
 
@@ -46,7 +59,11 @@ int main() {   // menuuu
             play_numerical();
         } else if (choice == 2) {
             play_memory_xo();
-        } else if (choice != 0) {
+        }
+        else if (choice==3) {
+            play_4x4_XO();
+        }
+        else if (choice != 0) {
             std::cout << "Invalid choice.\n";
         }
     }
