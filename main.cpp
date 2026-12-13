@@ -5,14 +5,16 @@
 #include "NumericalBoard.h"
 #include "NumericalConsoleUI.h"
 #include "Meomory_XO.h"
+#include "MisereBoard.h"        // new
+#include "MisereConsoleUI.h"    // new
 #include "Game7.h"
 
 void play_numerical() {
-    auto ui = std::make_shared<NumericalConsoleUI>();  // crea ال console ui object
-    auto board = std::make_shared<NumericalBoard>();   // fresh board object
-    auto players = ui->setup_players(); // setup players (human, random, or AI)
+    auto ui = std::make_shared<NumericalConsoleUI>();
+    auto board = std::make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
 
-    bgf::GameEngine<int> engine(board, players, ui); // عملت هنا int عشان دي numerical ارقاااااااام
+    bgf::GameEngine<int> engine(board, players, ui);
     engine.run();
 }
 
@@ -37,30 +39,43 @@ void play_4x4_XO() {
     ui->display_board_matrix(board->get_board_matrix());
 }
 
-int main() {   // menuuu
-    int choice = -1;      // int choice عملي undefined behavior !!!!!.
+// new: same pattern as the other two games
+void play_misere() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);   // char because the cells are X / O
+    engine.run();
+}
+
+int main() {
+    int choice = -1;
 
     while (choice != 0) {
         std::cout << "\n===== GAMES MENU =====\n";
         std::cout << "1. Numerical Tic-Tac-Toe\n";
         std::cout << "2. Memory Tic-Tac-Toe\n";
-        std::cout << "3. 4x4 Tic-Tac-Toe\n";
+        std::cout << "5. Misere Tic-Tac-Toe\n";
+        std::cout << "7. 4x4 Tic-Tac-Toe\n";
         std::cout << "0. Exit\n";
         std::cout << "> ";
 
         if (!(std::cin >> choice)) {
-            if (std::cin.eof()) break;    // هنا بسأل البرنامج هل سبب الفشل ف الادخال ف منطقي اما اه او لا عشان ميتوهش 
+            if (std::cin.eof()) break;
             std::cin.clear();
             std::cin.ignore(10000, '\n');
             choice = -1;
         }
 
-        if (choice == 1) {    // ال menu المنطقي بتاعنا
+        if (choice == 1) {
             play_numerical();
         } else if (choice == 2) {
             play_memory_xo();
+        } else if (choice == 5) {          // new
+            play_misere();
         }
-        else if (choice==3) {
+        else if (choice == 7) {
             play_4x4_XO();
         }
         else if (choice != 0) {
