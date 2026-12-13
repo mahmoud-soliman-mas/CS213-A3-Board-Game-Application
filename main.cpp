@@ -7,6 +7,7 @@
 #include "Meomory_XO.h"
 #include "MisereBoard.h"        // new
 #include "MisereConsoleUI.h"    // new
+#include "Game7.h"
 
 void play_numerical() {
     auto ui = std::make_shared<NumericalConsoleUI>();
@@ -18,12 +19,24 @@ void play_numerical() {
 }
 
 void play_memory_xo() {
-    auto ui = std::make_shared<MemoryXO_ConsolUI>();
+    auto ui = std::make_shared<MemoryXO_ConsolUI>(); // نفس الكلام ف كل حاجة بقى بعد كدة بس على memory xo
     auto board = std::make_shared<MemoryXO_Board>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
+    ui->display_board_matrix(board->get_board_matrix());
+}
+
+void play_4x4_XO() {
+    auto ui = std::make_shared<Game7_ConsolUI>();
+
+    auto board = std::make_shared<Game7_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+    ui->display_board_matrix(board->get_board_matrix());
 }
 
 // new: same pattern as the other two games
@@ -44,6 +57,7 @@ int main() {
         std::cout << "1. Numerical Tic-Tac-Toe\n";
         std::cout << "2. Memory Tic-Tac-Toe\n";
         std::cout << "5. Misere Tic-Tac-Toe\n";
+        std::cout << "7. 4x4 Tic-Tac-Toe\n";
         std::cout << "0. Exit\n";
         std::cout << "> ";
 
@@ -60,7 +74,11 @@ int main() {
             play_memory_xo();
         } else if (choice == 5) {          // new
             play_misere();
-        } else if (choice != 0) {
+        }
+        else if (choice == 7) {
+            play_4x4_XO();
+        }
+        else if (choice != 0) {
             std::cout << "Invalid choice.\n";
         }
     }

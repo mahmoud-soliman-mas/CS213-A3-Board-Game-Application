@@ -84,6 +84,21 @@ std::vector<bgf::Move<char>> MemoryXO_Board::get_valid_moves(char symbol) const
     return moves;
 }
 
+
+std::vector<std::vector<char>> MemoryXO_Board::get_display_matrix() const {
+    std::vector<std::vector<char>> memory_board = board; 
+
+    for(int i = 0; i <= 2; i++){
+        for(int j =0; j <= 2; j++){
+            if (board[i][j]=='X' || board[i][j]=='O')
+            {
+                memory_board[i][j]='?';
+            }
+        }
+    }
+    return memory_board;
+}
+
 // ========== Console UI ===========
 
 // Keep this spelling identical to the class name in Meomory_XO.h.
