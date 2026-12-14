@@ -1,6 +1,5 @@
 #include <iostream>
 #include <memory>
-
 #include "BoardGame_Framework.h"
 #include "NumericalBoard.h"
 #include "NumericalConsoleUI.h"
@@ -45,9 +44,20 @@ void play_misere() {
     auto board = std::make_shared<MisereBoard>();
     auto players = ui->setup_players();
 
-    bgf::GameEngine<char> engine(board, players, ui);   // char because the cells are X / O
+    bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
 }
+
+
+void play_diamond() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+
 
 int main() {
     int choice = -1;
@@ -57,6 +67,7 @@ int main() {
         std::cout << "1. Numerical Tic-Tac-Toe\n";
         std::cout << "2. Memory Tic-Tac-Toe\n";
         std::cout << "5. Misere Tic-Tac-Toe\n";
+        std::cout << "6. Diamonde Tic-Tac-Toe\n";
         std::cout << "7. 4x4 Tic-Tac-Toe\n";
         std::cout << "0. Exit\n";
         std::cout << "> ";
@@ -74,6 +85,9 @@ int main() {
             play_memory_xo();
         } else if (choice == 5) {          // new
             play_misere();
+        }
+        else if (choice == 6) {
+        play_diamond();
         }
         else if (choice == 7) {
             play_4x4_XO();
