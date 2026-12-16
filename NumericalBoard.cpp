@@ -2,6 +2,7 @@
 
 NumericalBoard::NumericalBoard()
     : bgf::Board<int>(3, 3, BLANK) {
+}
 
 bool NumericalBoard::update_board(const bgf::Move<int>& move) {
     int x = move.get_x();
