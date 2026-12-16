@@ -5,6 +5,7 @@
 #include "NumericalBoard.h"
 #include "NumericalConsoleUI.h"
 #include "Meomory_XO.h"
+#include "SUS.h"
 
 void play_numerical() {
     auto ui = std::make_shared<NumericalConsoleUI>();  // crea ال console ui object
@@ -25,6 +26,16 @@ void play_memory_xo() {
     ui->display_board_matrix(board->get_board_matrix());
 }
 
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>(); // نفس الكلام ف كل حاجة بقى بعد كدة بس على memory xo
+    auto board = std::make_shared<SUS_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+    std::cout << "Final Score: "<< players[0]->get_name() << " = " << board->get_score_S() << ", " << players[1]->get_name() << " = " << board->get_score_U() << std::endl;
+}
+
 int main() {   // menuuu
     int choice = -1;      // int choice عملي undefined behavior !!!!!.
 
@@ -32,6 +43,7 @@ int main() {   // menuuu
         std::cout << "\n===== GAMES MENU =====\n";
         std::cout << "1. Numerical Tic-Tac-Toe\n";
         std::cout << "2. Memory Tic-Tac-Toe\n";
+        std::cout << "3. SUS\n";
         std::cout << "0. Exit\n";
         std::cout << "> ";
 
@@ -46,9 +58,12 @@ int main() {   // menuuu
             play_numerical();
         } else if (choice == 2) {
             play_memory_xo();
+        } else if (choice == 3) {
+            play_sus();
         } else if (choice != 0) {
             std::cout << "Invalid choice.\n";
         }
+        
     }
 
     std::cout << "Goodbye!\n";
