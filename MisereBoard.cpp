@@ -1,17 +1,17 @@
 #include "MisereBoard.h"
 
-MisereBoard::MisereBoard() : bgf::BoardGame<char>(SIZE, SIZE, BLANK) {
+MisereBoard::MisereBoard() : bgf::Board<char>(SIZE, SIZE, BLANK) {
 }
 
-bool MisereBoard::Update_board(const bgf::Move<char>& move) {
+bool MisereBoard::update_board(const bgf::Move<char>& move) {
     const int x = move.get_x();
     const int y = move.get_y();
 
-    if (!in_bounds(x , y) || board[y][x] != BLANK) {
+    if (!in_bounds(x, y) || board[x][y] != BLANK) {
         return false; // Invalid move
     }
 
-    board[y][x] = move.get_symbol();
+    board[x][y] = move.get_symbol();
     ++n_moves;
     return true;
 }
@@ -20,7 +20,7 @@ bool MisereBoard::undo_move(const bgf::Move<char>& move) {
     const int x = move.get_x();
     const int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] == BLANK) {
+    if (!in_bounds(x, y) || board[x][y] != move.get_symbol()) {
         return false;
     }
 
@@ -64,7 +64,7 @@ std::vector<bgf::Move<char>> MisereBoard::get_valid_moves(char symbol) const {
     for (int i = 0; i < SIZE;i++) {
         for (int j = 0; j < SIZE;j++) {
             if (board[i][j] == BLANK) {
-                moves.emplace_back(j, i, symbol);
+                moves.emplace_back(i, j, symbol);
             }
         }
     }

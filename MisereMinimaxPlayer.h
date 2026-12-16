@@ -5,13 +5,13 @@
 
 class MisereMinimaxPlayer : public bgf::Player<char> {
 private:
-    bgf::Player<char> self_player;
-    bgf::Player<char> opponent_player;
+    bgf::Player<char> self_probe;
+    bgf::Player<char> opponent_probe;
 
-    int minimax(const bgf::Board<char>& board, int depth, bool is_maximizing) const;
+    int minimax(bgf::Board<char>& board, int depth, bool is_maximizing) const;
 
-    public:
-    MisereMinimaxPlayer(std::string name, char symbol)
-    std::optional<bgf::Move<char>> choose_move() override;    
+public:
+    MisereMinimaxPlayer(std::string name, char symbol);
+    std::optional<bgf::Move<char>> choose_move() override;
 };
 
