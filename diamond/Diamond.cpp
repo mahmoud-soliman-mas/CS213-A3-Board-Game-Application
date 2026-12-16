@@ -140,11 +140,11 @@ DiamondConsoleUI::DiamondConsoleUI()
 : bgf::ConsoleUI<char>(2) {
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondConsoleUI::setup_player() {
-    auto create_player = [this] {const std::string& label,char symbol} -> 
-    std::shared_ptr<bgf::Player<char>> {
-        std::string name = Player_name(label);
-        bgf::PlayerType type=Player_type(label);
+std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondConsoleUI::setup_players() {
+    auto create_player = [this](const std::string& label, char symbol)
+        -> std::shared_ptr<bgf::Player<char>> {
+        std::string name = prompt_player_name(label);
+        bgf::PlayerType type = prompt_player_type(label);
 
         if (type == bgf::PlayerType::RANDOM) {
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
@@ -154,9 +154,9 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondConsoleUI::setup_player
         }
         return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
     };
-return {
-    create_player("Player X", 'X'),
-    create_player("Player O", 'O')
+    return {
+        create_player("Player X", 'X'),
+        create_player("Player O", 'O')
     };
 }
 
@@ -168,7 +168,7 @@ std::optional<bgf::Move<char>> DiamondConsoleUI::get_human_move(const bgf::Playe
 
     while (!(std::cin >> x >> y) || x < 0 || x > 6 || y < 0 || y > 6 ) {
         std::cin.clear();
-        std::cin.ignore(std::numeric_limits::streamsize>::max(), '\n');
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "Invalid input. Please enter two numbers between 0 and 6: ";
     }
 
