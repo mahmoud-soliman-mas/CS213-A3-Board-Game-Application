@@ -138,16 +138,6 @@ void play_sus() {
     std::cout << "Final Score: "<< players[0]->get_name() << " = " << board->get_score_S() << ", " << players[1]->get_name() << " = " << board->get_score_U() << std::endl;
 }
 
-void play_sus() {
-    auto ui = std::make_shared<SUSConsoleUI>(); // نفس الكلام ف كل حاجة بقى بعد كدة بس على memory xo
-    auto board = std::make_shared<SUS_Board>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> engine(board, players, ui);
-    engine.run();
-    std::cout << "Final Score: "<< players[0]->get_name() << " = " << board->get_score_S() << ", " << players[1]->get_name() << " = " << board->get_score_U() << std::endl;
-}
-
 void play_4x4_XO() {
     auto ui = std::make_shared<Game7_ConsolUI>();
 
