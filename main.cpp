@@ -8,6 +8,10 @@
 #include "MisereBoard.h"        // new
 #include "MisereConsoleUI.h"    // new
 #include "Game7.h"
+#include "diamond/DiamondBoard.h"
+#include "diamond/DiamondConsoleUI.h"
+#include "Pyramid.h"
+
 #include "Game3.h"
 
 void play_numerical() {
@@ -169,6 +173,14 @@ void play_diamond() {
     engine.run();
 }
 
+void play_Pyramid() {
+    auto ui = std::make_shared<Pyramid_ConsolUI>();
+    auto board = std::make_shared<Pyramid_Board>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+    ui->display_board_matrix(board->get_board_matrix());
+}
 
 int main() {
     int choice = -1;
@@ -180,6 +192,7 @@ int main() {
         std::cout << "5. Misere Tic-Tac-Toe\n";
         std::cout << "6. Diamonde Tic-Tac-Toe\n";
         std::cout << "7. 4x4 Tic-Tac-Toe\n";
+        std::cout << "8. Pyramid Tic-Tac-Toe\n";
         std::cout << "3. SUS\n";
         std::cout << "0. Exit\n";
         std::cout << "> ";
@@ -205,6 +218,10 @@ int main() {
         }
         else if (choice == 7) {
             play_4x4_XO();
+        }
+
+        else if (choice == 8) {
+            play_Pyramid();
         }
         else if (choice != 0) {
             std::cout << "Invalid choice.\n";
