@@ -107,6 +107,7 @@ int main() {
 #include "MisereBoard.h"        // new
 #include "MisereConsoleUI.h"    // new
 #include "Game7.h"
+#include "SUS.h"
 
 void play_numerical() {
     auto ui = std::make_shared<NumericalConsoleUI>();
@@ -125,6 +126,16 @@ void play_memory_xo() {
     bgf::GameEngine<char> engine(board, players, ui);
     engine.run();
     ui->display_board_matrix(board->get_board_matrix());
+}
+
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>(); // نفس الكلام ف كل حاجة بقى بعد كدة بس على memory xo
+    auto board = std::make_shared<SUS_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+    std::cout << "Final Score: "<< players[0]->get_name() << " = " << board->get_score_S() << ", " << players[1]->get_name() << " = " << board->get_score_U() << std::endl;
 }
 
 void play_4x4_XO() {
@@ -169,6 +180,7 @@ int main() {
         std::cout << "5. Misere Tic-Tac-Toe\n";
         std::cout << "6. Diamonde Tic-Tac-Toe\n";
         std::cout << "7. 4x4 Tic-Tac-Toe\n";
+        std::cout << "3. SUS\n";
         std::cout << "0. Exit\n";
         std::cout << "> ";
 
@@ -183,6 +195,8 @@ int main() {
             play_numerical();
         } else if (choice == 2) {
             play_memory_xo();
+        } else if (choice == 3) {
+            play_sus();
         } else if (choice == 5) {          // new
             play_misere();
         }
@@ -195,6 +209,7 @@ int main() {
         else if (choice != 0) {
             std::cout << "Invalid choice.\n";
         }
+        
     }
 
     std::cout << "Goodbye!\n";
