@@ -5,14 +5,12 @@
 #include "Game3.h"
 #include "Game7.h"
 #include "Meomory_XO.h"
-#include "MisereBoard.h"
-#include "MisereConsoleUI.h"
-#include "NumericalBoard.h"
-#include "NumericalConsoleUI.h"
+#include "Connect.h"
+#include "Misere.h"
+#include "Numerical.h"
 #include "Pyramid.h"
 #include "SUS.h"
-#include "diamond/DiamondBoard.h"
-#include "diamond/DiamondConsoleUI.h"
+#include "diamond/Diamond.h"
 
 void play_numerical() {
     auto ui = std::make_shared<NumericalConsoleUI>();
@@ -43,6 +41,16 @@ void play_sus() {
     std::cout << "Final Score: " << players[0]->get_name() << " = "
               << board->get_score_S() << ", " << players[1]->get_name()
               << " = " << board->get_score_U() << '\n';
+}
+
+void play_connect() {
+    auto ui = std::make_shared<ConnectConsoleUI>();
+    auto board = std::make_shared<Connect>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+    ui->display_board_matrix(board->get_board_matrix());
 }
 
 void play_game3() {
@@ -105,6 +113,7 @@ int main() {
                   << "6. Diamond Tic-Tac-Toe\n"
                   << "7. 4x4 Tic-Tac-Toe\n"
                   << "8. Pyramid Tic-Tac-Toe\n"
+                  << "9. Four-in-a-Row (Connect Four)\n"
                   << "0. Exit\n"
                   << "> ";
 
@@ -141,6 +150,9 @@ int main() {
             break;
         case 8:
             play_pyramid();
+            break;
+        case 9:
+            play_connect();
             break;
         default:
             std::cout << "Invalid choice.\n";

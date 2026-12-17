@@ -8,10 +8,10 @@
 
 
 
-MisereBoard::MisereBoard() : bgf::BoardGame<char>(SIZE, SIZE, BLANK) {
+MisereBoard::MisereBoard() : bgf::Board<char>(SIZE, SIZE, BLANK) {
 }
 
-bool MisereBoard::Update_board(const bgf::Move<char>& move) {
+bool MisereBoard::update_board(const bgf::Move<char>& move) {
     const int x = move.get_x();
     const int y = move.get_y();
 
